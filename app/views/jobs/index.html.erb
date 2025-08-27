@@ -55,7 +55,7 @@
                     <%= link_to job.title, job_path(job), class: "hover:text-indigo-600" %>
                   </h2>
                   <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
-                    <%= job.status.humanize %>
+                    <%= job.status&.humanize || 'Unknown' %>
                   </span>
                 </div>
                 

@@ -28,6 +28,9 @@
                       Primary
                     </span>
                   <% end %>
+                  <span class="px-2 py-1 text-xs font-medium <%= resume.has_parsed_content? ? 'bg-blue-100 text-blue-800' : 'bg-yellow-100 text-yellow-800' %>">
+                    <%= resume.has_parsed_content? ? 'ATS Ready' : 'Processing...' %>
+                  </span>
                 </div>
                 
                 <p class="text-gray-700 mb-4 line-clamp-2">
@@ -48,6 +51,18 @@
                     <p class="mt-1"><%= truncate(resume.education, length: 100) %></p>
                   </div>
                 </div>
+
+                <% if resume.has_parsed_content? %>
+                  <div class="mb-4 p-3 bg-gray-50 rounded-md">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm font-medium text-gray-700">ATS Content Preview:</span>
+                      <span class="text-xs text-gray-500"><%= resume.content.length %> characters</span>
+                    </div>
+                    <p class="text-xs text-gray-600 line-clamp-2">
+                      <%= resume.content_preview(150) %>
+                    </p>
+                  </div>
+                <% end %>
                 
                 <div class="flex items-center text-sm text-gray-500">
                   <span>Last updated <%= time_ago_in_words(resume.updated_at) %> ago</span>
@@ -99,9 +114,9 @@
             <li>• Use action verbs to describe achievements</li>
           </ul>
           <ul class="space-y-1">
-            <li>• Include quantifiable results when possible</li>
-            <li>• Keep descriptions concise and relevant</li>
-            <li>• Update regularly with new skills and experience</li>
+            <li>• Include relevant keywords for ATS systems</li>
+            <li>• Quantify your achievements with numbers</li>
+            <li>• Keep formatting clean and professional</li>
           </ul>
         </div>
       </div>

@@ -1,2 +1,111 @@
-<h1>Dashboard::Candidate::Applications#index</h1>
-<p>Find me in app/views/dashboard/candidate/applications/index.html.erb</p>
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">My Applications</h1>
+      <p class="mt-2 text-gray-600">Track your job applications and ATS performance</p>
+    </div>
+
+    <div class="bg-white shadow rounded-lg">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-medium text-gray-900">Application History</h2>
+      </div>
+
+      <div class="overflow-hidden">
+        <% if @applications.any? %>
+          <div class="divide-y divide-gray-200">
+            <% @applications.each do |application| %>
+              <div class="px-6 py-4 hover:bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <div class="flex-1">
+                    <div class="flex items-center space-x-4">
+                      <div class="flex-shrink-0">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2z" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="flex-1">
+                        <h3 class="text-lg font-medium text-gray-900">
+                          <%= link_to application.job.title, dashboard_candidate_application_path(application), class: "hover:text-blue-600" %>
+                        </h3>
+                        <p class="text-sm text-gray-600">
+                          <%= application.job.company %> • <%= application.job.location %>
+                        </p>
+                        <p class="text-xs text-gray-500">
+                          Applied <%= time_ago_in_words(application.created_at) %> ago
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center space-x-6">
+                    <div class="text-right">
+                      <div class="flex items-center space-x-2">
+                        <span class="text-sm font-medium text-gray-900">ATS Score:</span>
+                        <span class="<%= application.score_color %> px-2 py-1 rounded-full text-xs font-medium">
+                          <%= application.ats_score > 0 ? "#{application.ats_score}/100" : "Processing..." %>
+                        </span>
+                      </div>
+                      <p class="text-xs text-gray-500 mt-1"><%= application.score_label %></p>
+                    </div>
+                    
+                    <div class="text-right">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= application.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800' %>">
+                        <%= application.status_label %>
+                      </span>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                      <%= link_to "View Details", dashboard_candidate_application_path(application), class: "text-blue-600 hover:text-blue-900 text-sm font-medium" %>
+                      <span class="text-gray-300">|</span>
+                      <%= link_to "View Job", job_path(application.job), class: "text-gray-600 hover:text-gray-900 text-sm" %>
+                    </div>
+                  </div>
+                </div>
+
+                <% if application.ats_feedback[:suggestions].present? %>
+                  <div class="mt-4 pt-4 border-t border-gray-100">
+                    <h4 class="text-sm font-medium text-gray-900 mb-2">ATS Feedback:</h4>
+                    <ul class="space-y-1">
+                      <% application.ats_feedback[:suggestions].first(2).each do |suggestion| %>
+                        <li class="flex items-start">
+                          <svg class="w-4 h-4 text-blue-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                          </svg>
+                          <span class="text-xs text-gray-700"><%= suggestion %></span>
+                        </li>
+                      <% end %>
+                    </ul>
+                    <% if application.ats_feedback[:suggestions].length > 2 %>
+                      <p class="text-xs text-gray-500 mt-2">
+                        <%= link_to "View all #{application.ats_feedback[:suggestions].length} suggestions", dashboard_candidate_application_path(application), class: "text-blue-600 hover:text-blue-900" %>
+                      </p>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="px-6 py-12 text-center">
+            <div class="text-gray-400 mb-4">
+              <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No applications yet</h3>
+            <p class="text-gray-600 mb-4">Start applying to jobs to see your ATS performance and get feedback.</p>
+            <%= link_to "Browse Jobs", jobs_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @applications.any? %>
+      <div class="mt-6">
+        <%= paginate @applications %>
+      </div>
+    <% end %>
+  </div>
+</div>

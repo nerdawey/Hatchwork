@@ -1,2 +1,100 @@
-<h1>Dashboard::Employer::Applications#index</h1>
-<p>Find me in app/views/dashboard/employer/applications/index.html.erb</p>
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Job Applications</h1>
+      <p class="mt-2 text-gray-600">Review and manage applications for your job postings</p>
+    </div>
+
+    <div class="bg-white shadow rounded-lg">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-medium text-gray-900">All Applications</h2>
+          <div class="flex items-center space-x-4">
+            <label class="text-sm font-medium text-gray-700">Sort by:</label>
+            <select class="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="score">ATS Score (High to Low)</option>
+              <option value="date">Date (Newest First)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-hidden">
+        <% if @applications.any? %>
+          <div class="divide-y divide-gray-200">
+            <% @applications.each do |job| %>
+              <% job.applications.each do |application| %>
+                <div class="px-6 py-4 hover:bg-gray-50">
+                  <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                      <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                          <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <span class="text-indigo-600 font-medium text-sm">
+                              <%= application.candidate.profile.first_name.first.upcase %>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="flex-1">
+                          <h3 class="text-lg font-medium text-gray-900">
+                            <%= link_to application.candidate.full_name, dashboard_employer_application_path(application), class: "hover:text-indigo-600" %>
+                          </h3>
+                          <p class="text-sm text-gray-600">
+                            Applied for: <%= link_to job.title, dashboard_employer_job_path(job), class: "hover:text-indigo-600" %>
+                          </p>
+                          <p class="text-xs text-gray-500">
+                            Applied <%= time_ago_in_words(application.created_at) %> ago
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                      <div class="text-right">
+                        <div class="flex items-center space-x-2">
+                          <span class="text-sm font-medium text-gray-900">ATS Score:</span>
+                          <span class="<%= application.score_color %> px-2 py-1 rounded-full text-xs font-medium">
+                            <%= application.ats_score > 0 ? "#{application.ats_score}/100" : "Processing..." %>
+                          </span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1"><%= application.score_label %></p>
+                      </div>
+                      
+                      <div class="text-right">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= application.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800' %>">
+                          <%= application.status_label %>
+                        </span>
+                      </div>
+                      
+                      <div class="flex items-center space-x-2">
+                        <%= link_to "View", dashboard_employer_application_path(application), class: "text-indigo-600 hover:text-indigo-900 text-sm font-medium" %>
+                        <span class="text-gray-300">|</span>
+                        <%= link_to "Update Status", "#", class: "text-gray-600 hover:text-gray-900 text-sm" %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="px-6 py-12 text-center">
+            <div class="text-gray-400 mb-4">
+              <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No applications yet</h3>
+            <p class="text-gray-600">When candidates apply to your jobs, they'll appear here with ATS scores.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @applications.any? %>
+      <div class="mt-6">
+        <%= paginate @applications %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -3,7 +3,6 @@ class Resume < ApplicationRecord
   has_one_attached :document
   has_many :job_applications, dependent: :nullify
 
-  # Validations
   validates :title, presence: true, length: { minimum: 3, maximum: 100 }
   validates :summary, presence: true, length: { minimum: 50, maximum: 1000 }
   validates :skills, presence: true
@@ -11,15 +10,14 @@ class Resume < ApplicationRecord
   validates :education, presence: true
   validates :document, presence: false
 
-  # Scopes
   scope :recent, -> { order(updated_at: :desc) }
   scope :primary, -> { where(primary: true) }
+  scope :with_content, -> { where.not(content: [nil, '']) }
 
-  # Callbacks
   before_save :ensure_primary_resume
   after_create :parse_document_content
+  after_update :parse_document_content, if: :saved_change_to_document_id?
 
-  # Methods
   def primary?
     primary == true
   end
@@ -37,9 +35,21 @@ class Resume < ApplicationRecord
   end
 
   def ats_score(job)
-    # TODO: Implement ATS scoring algorithm
-    # This will analyze resume content against job requirements
-    calculate_ats_score(job)
+    AtsScoringService.new(self, job).calculate_score
+  end
+
+  def ats_feedback(job)
+    score = ats_score(job)
+    AtsFeedbackService.new(self, job, score).generate_feedback
+  end
+
+  def has_parsed_content?
+    content.present?
+  end
+
+  def content_preview(length = 200)
+    return "" unless content.present?
+    content.truncate(length, separator: ' ')
   end
 
   private
@@ -51,30 +61,6 @@ class Resume < ApplicationRecord
   end
 
   def parse_document_content
-    # TODO: Implement document parsing in background job
-    # ResumeParserJob.perform_later(self)
-  end
-
-  def calculate_ats_score(job)
-    # Placeholder for ATS scoring logic
-    score = 0
-    
-    # Check for keyword matches
-    job_keywords = extract_keywords(job.description + job.requirements)
-    resume_keywords = extract_keywords(summary + skills + experience)
-    
-    matches = job_keywords & resume_keywords
-    score = (matches.length.to_f / job_keywords.length * 100).round(2)
-    
-    [score, 100].min
-  end
-
-  def extract_keywords(text)
-    # Simple keyword extraction - can be enhanced with NLP
-    text.downcase
-        .gsub(/[^\w\s]/, '')
-        .split(/\s+/)
-        .reject { |word| word.length < 3 }
-        .uniq
+    ResumeTextExtractorService.new(self).extract_and_store
   end
 end

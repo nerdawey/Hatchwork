@@ -6,19 +6,18 @@ class Dashboard::Employer::ApplicationsController < ApplicationController
   def index
     @applications = current_user.posted_jobs.joins(:applications)
                                .includes(:applications, :candidate)
-                               .order('applications.created_at DESC')
+                               .order_by_score_or_date
                                .page(params[:page]).per(20)
   end
 
   def show
     @job = @application.job
     @candidate = @application.candidate
-    @resume = @candidate.resumes.primary.first
+    @resume = @application.resume || @candidate.resumes.primary.first
   end
 
   def update_status
     if @application.update(status: params[:status])
-      # Send email notification to candidate about status change
       JobApplicationMailer.application_status_updated(@application).deliver_later
       
       redirect_to dashboard_employer_application_path(@application), 
@@ -39,5 +38,16 @@ class Dashboard::Employer::ApplicationsController < ApplicationController
 
   def set_application
     @application = Application.joins(:job).where(jobs: { employer: current_user }).find(params[:id])
+  end
+
+  def order_by_score_or_date
+    case params[:sort]
+    when 'score'
+      'applications.match_score DESC NULLS LAST, applications.created_at DESC'
+    when 'date'
+      'applications.created_at DESC'
+    else
+      'applications.match_score DESC NULLS LAST, applications.created_at DESC'
+    end
   end
 end

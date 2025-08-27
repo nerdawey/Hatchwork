@@ -1,2 +1,189 @@
-<h1>Dashboard::Employer::Applications#show</h1>
-<p>Find me in app/views/dashboard/employer/applications/show.html.erb</p>
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Application Details</h1>
+          <p class="mt-2 text-gray-600">
+            <%= @candidate.full_name %> applied for <%= @job.title %>
+          </p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <%= link_to "← Back to Applications", dashboard_employer_applications_path, class: "text-indigo-600 hover:text-indigo-900" %>
+          <%= link_to "View Job", dashboard_employer_job_path(@job), class: "bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white shadow rounded-lg">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">ATS Analysis</h2>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold <%= @application.score_color.split(' ').first %>">
+                  <%= @application.ats_score > 0 ? @application.ats_score : "—" %>
+                </div>
+                <div class="text-sm text-gray-600">Overall Score</div>
+                <div class="text-xs text-gray-500 mt-1"><%= @application.score_label %></div>
+              </div>
+              
+              <% if @application.ats_feedback[:score_breakdown].present? %>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-blue-600">
+                    <%= @application.ats_feedback[:score_breakdown][:keyword_overlap] || 0 %>%
+                  </div>
+                  <div class="text-sm text-gray-600">Keyword Match</div>
+                </div>
+                
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-green-600">
+                    <%= @application.ats_feedback[:score_breakdown][:skill_match] || 0 %>%
+                  </div>
+                  <div class="text-sm text-gray-600">Skill Match</div>
+                </div>
+              <% end %>
+            </div>
+
+            <% if @application.ats_feedback[:suggestions].present? %>
+              <div class="mt-6">
+                <h3 class="text-md font-medium text-gray-900 mb-3">ATS Feedback</h3>
+                <ul class="space-y-2">
+                  <% @application.ats_feedback[:suggestions].each do |suggestion| %>
+                    <li class="flex items-start">
+                      <svg class="w-5 h-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                      </svg>
+                      <span class="text-sm text-gray-700"><%= suggestion %></span>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="bg-white shadow rounded-lg">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Cover Letter</h2>
+          </div>
+          <div class="p-6">
+            <% if @application.cover_letter.present? %>
+              <div class="prose max-w-none">
+                <%= simple_format(@application.cover_letter) %>
+              </div>
+            <% else %>
+              <p class="text-gray-500 italic">No cover letter provided</p>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="bg-white shadow rounded-lg">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Resume</h2>
+          </div>
+          <div class="p-6">
+            <% if @resume %>
+              <div class="mb-4">
+                <h3 class="text-md font-medium text-gray-900 mb-2"><%= @resume.title %></h3>
+                <p class="text-sm text-gray-600 mb-4"><%= @resume.summary %></p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-900 mb-2">Skills</h4>
+                    <p class="text-sm text-gray-700"><%= @resume.formatted_skills %></p>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-900 mb-2">Experience</h4>
+                    <p class="text-sm text-gray-700"><%= @resume.experience %></p>
+                  </div>
+                </div>
+
+                <% if @resume.document.attached? %>
+                  <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex items-center space-x-2">
+                      <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+                      </svg>
+                      <span class="text-sm text-gray-600"><%= @resume.document_filename %></span>
+                      <span class="text-xs text-gray-500">(<%= number_to_human_size(@resume.document_size) %>)</span>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-gray-500 italic">No resume available</p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="bg-white shadow rounded-lg">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Candidate Info</h2>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center space-x-4 mb-4">
+              <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center">
+                <span class="text-indigo-600 font-medium text-xl">
+                  <%= @candidate.profile.first_name.first.upcase %>
+                </span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-900"><%= @candidate.full_name %></h3>
+                <p class="text-sm text-gray-600"><%= @candidate.email %></p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <span class="text-sm font-medium text-gray-700">Phone:</span>
+                <span class="text-sm text-gray-900 ml-2"><%= @candidate.profile.phone %></span>
+              </div>
+              
+              <% if @candidate.profile.linkedin_url.present? %>
+                <div>
+                  <span class="text-sm font-medium text-gray-700">LinkedIn:</span>
+                  <a href="<%= @candidate.profile.linkedin_url %>" target="_blank" class="text-sm text-indigo-600 hover:text-indigo-900 ml-2">
+                    View Profile
+                  </a>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white shadow rounded-lg">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h2 class="text-lg font-medium text-gray-900">Application Status</h2>
+          </div>
+          <div class="p-6">
+            <div class="mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium <%= @application.status == 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800' %>">
+                <%= @application.status_label %>
+              </span>
+            </div>
+            
+            <p class="text-sm text-gray-600 mb-4">
+              Applied <%= time_ago_in_words(@application.created_at) %> ago
+            </p>
+
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-900">Update Status:</h4>
+              <div class="flex flex-col space-y-2">
+                <%= link_to "Mark as Under Review", "#", class: "text-sm text-blue-600 hover:text-blue-900" %>
+                <%= link_to "Shortlist", "#", class: "text-sm text-green-600 hover:text-green-900" %>
+                <%= link_to "Schedule Interview", "#", class: "text-sm text-purple-600 hover:text-purple-900" %>
+                <%= link_to "Reject", "#", class: "text-sm text-red-600 hover:text-red-900" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
