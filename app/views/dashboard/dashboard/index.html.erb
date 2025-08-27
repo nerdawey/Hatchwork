@@ -1,0 +1,251 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, <%= current_user.full_name %></h1>
+      <p class="text-gray-600">Manage your <%= current_user.candidate? ? 'career' : 'company' %> and stay updated</p>
+    </div>
+
+    <% if current_user.candidate? %>
+      <!-- Candidate Dashboard -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <!-- Stats Cards -->
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Resumes</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.resumes.count %></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Applications</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.job_applications.count %></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Interviews</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.interview_bookings_as_candidate.count %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <%= link_to new_dashboard_candidate_resume_path, class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Upload Resume</p>
+              <p class="text-sm text-gray-600">Add or update your resume</p>
+            </div>
+          <% end %>
+
+          <%= link_to jobs_path, class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Browse Jobs</p>
+              <p class="text-sm text-gray-600">Find new opportunities</p>
+            </div>
+          <% end %>
+
+          <%= link_to "#", class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Book Interview</p>
+              <p class="text-sm text-gray-600">Practice with mock interviews</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Recent Applications -->
+      <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Applications</h2>
+        <% if current_user.job_applications.any? %>
+          <div class="space-y-3">
+            <% current_user.job_applications.recent.limit(5).each do |application| %>
+              <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                <div>
+                  <p class="font-medium text-gray-900"><%= application.job.title %></p>
+                  <p class="text-sm text-gray-600"><%= application.job.company %></p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
+                    <%= application.status.humanize %>
+                  </span>
+                  <%= link_to "View", dashboard_candidate_application_path(application), class: "text-indigo-600 hover:text-indigo-700 text-sm font-medium" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+          <%= link_to "View All Applications", dashboard_candidate_applications_path, class: "block text-center mt-4 text-indigo-600 hover:text-indigo-700 font-medium" %>
+        <% else %>
+          <p class="text-gray-600 text-center py-8">No applications yet. Start applying to jobs!</p>
+        <% end %>
+      </div>
+
+    <% elsif current_user.employer? %>
+      <!-- Employer Dashboard -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <!-- Stats Cards -->
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Active Jobs</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.posted_jobs.active.count %></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Total Applications</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.posted_jobs.joins(:applications).count %></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Interviews</p>
+              <p class="text-2xl font-semibold text-gray-900"><%= current_user.interview_bookings_as_interviewer.count %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          <%= link_to new_dashboard_employer_job_path, class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Post New Job</p>
+              <p class="text-sm text-gray-600">Create a new job listing</p>
+            </div>
+          <% end %>
+
+          <%= link_to dashboard_employer_applications_path, class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Review Applications</p>
+              <p class="text-sm text-gray-600">View and manage applications</p>
+            </div>
+          <% end %>
+
+          <%= link_to dashboard_employer_jobs_path, class: "flex items-center p-4 border border-gray-200 rounded-lg hover:border-indigo-300 hover:bg-indigo-50 transition-colors" do %>
+            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-gray-900">Manage Jobs</p>
+              <p class="text-sm text-gray-600">Edit and update job listings</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Recent Applications -->
+      <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Applications</h2>
+        <% recent_applications = current_user.posted_jobs.joins(:applications).includes(:applications).limit(5) %>
+        <% if recent_applications.any? %>
+          <div class="space-y-3">
+            <% recent_applications.each do |job| %>
+              <% job.applications.limit(3).each do |application| %>
+                <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                  <div>
+                    <p class="font-medium text-gray-900"><%= application.candidate.full_name %></p>
+                    <p class="text-sm text-gray-600">Applied for <%= job.title %></p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
+                      <%= application.status.humanize %>
+                    </span>
+                    <%= link_to "Review", dashboard_employer_application_path(application), class: "text-indigo-600 hover:text-indigo-700 text-sm font-medium" %>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+          <%= link_to "View All Applications", dashboard_employer_applications_path, class: "block text-center mt-4 text-indigo-600 hover:text-indigo-700 font-medium" %>
+        <% else %>
+          <p class="text-gray-600 text-center py-8">No applications yet. Post a job to start receiving applications!</p>
+        <% end %>
+      </div>
+
+    <% else %>
+      <!-- Admin Dashboard -->
+      <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Admin Dashboard</h2>
+        <p class="text-gray-600">Welcome to the admin panel. Manage users, jobs, and platform settings.</p>
+        <%= link_to "Go to Admin Panel", admin_path, class: "inline-block mt-4 bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>

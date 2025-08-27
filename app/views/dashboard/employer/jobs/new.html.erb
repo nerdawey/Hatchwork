@@ -1,0 +1,116 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Post a New Job</h1>
+      <p class="text-gray-600">Create an attractive job listing to find the perfect candidate</p>
+    </div>
+
+    <!-- Job Form -->
+    <div class="bg-white rounded-lg shadow-sm border p-8">
+      <%= form_with model: @job, url: dashboard_employer_jobs_path, local: true, class: "space-y-6" do |f| %>
+        <% if @job.errors.any? %>
+          <div class="bg-red-50 border border-red-200 rounded-md p-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">
+                  <%= pluralize(@job.errors.count, "error") %> prohibited this job from being saved:
+                </h3>
+                <div class="mt-2 text-sm text-red-700">
+                  <ul class="list-disc pl-5 space-y-1">
+                    <% @job.errors.full_messages.each do |message| %>
+                      <li><%= message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Job Title and Company -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :title, "Job Title", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.text_field :title, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "e.g., Senior Ruby on Rails Developer" %>
+          </div>
+
+          <div>
+            <%= f.label :company, "Company Name", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.text_field :company, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "Your company name" %>
+          </div>
+        </div>
+
+        <!-- Location and Job Type -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :location, "Location", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.text_field :location, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "e.g., Cairo, Egypt or Remote" %>
+          </div>
+
+          <div>
+            <%= f.label :job_type, "Job Type", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.select :job_type, Job.job_types.keys.map { |type| [type.humanize, type] }, {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+          </div>
+        </div>
+
+        <!-- Experience Level and Status -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :experience_level, "Experience Level", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.select :experience_level, Job.experience_levels.keys.map { |level| [level.humanize, level] }, {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+          </div>
+
+          <div>
+            <%= f.label :status, "Job Status", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.select :status, Job.statuses.keys.map { |status| [status.humanize, status] }, {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+          </div>
+        </div>
+
+        <!-- Salary Range -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :salary_min, "Minimum Salary (EGP)", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.number_field :salary_min, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "e.g., 15000" %>
+          </div>
+
+          <div>
+            <%= f.label :salary_max, "Maximum Salary (EGP)", class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.number_field :salary_max, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "e.g., 25000" %>
+          </div>
+        </div>
+
+        <!-- Job Description -->
+        <div>
+          <%= f.label :description, "Job Description", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.text_area :description, rows: 6, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "Provide a detailed description of the role, responsibilities, and what makes this position exciting..." %>
+          <p class="mt-1 text-sm text-gray-500">Be specific about what the candidate will be doing and what makes your company great</p>
+        </div>
+
+        <!-- Requirements -->
+        <div>
+          <%= f.label :requirements, "Requirements & Qualifications", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.text_area :requirements, rows: 4, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "List the skills, experience, and qualifications required for this position..." %>
+          <p class="mt-1 text-sm text-gray-500">Separate requirements with line breaks or bullet points</p>
+        </div>
+
+        <!-- Benefits -->
+        <div>
+          <%= f.label :benefits, "Benefits & Perks", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.text_area :benefits, rows: 3, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "What benefits do you offer? Health insurance, flexible hours, remote work, learning budget, etc..." %>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+          <%= link_to "Cancel", dashboard_employer_jobs_path, class: "px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+          <%= f.submit "Create Job", class: "px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

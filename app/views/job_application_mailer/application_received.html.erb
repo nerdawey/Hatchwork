@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+    .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }
+    .job-card { background: white; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .button { display: inline-block; padding: 12px 24px; background: #667eea; color: white; text-decoration: none; border-radius: 6px; margin: 20px 0; }
+    .footer { text-align: center; margin-top: 30px; color: #6c757d; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Application Received! 🎉</h1>
+      <p>Thank you for applying to Hatchwork</p>
+    </div>
+    
+    <div class="content">
+      <h2>Hello <%= @candidate.full_name %>,</h2>
+      
+      <p>Great news! We've received your application for the <strong><%= @job.title %></strong> position at <strong><%= @job.company %></strong>.</p>
+      
+      <div class="job-card">
+        <h3>Job Details</h3>
+        <p><strong>Position:</strong> <%= @job.title %></p>
+        <p><strong>Company:</strong> <%= @job.company %></p>
+        <p><strong>Location:</strong> <%= @job.location %></p>
+        <p><strong>Job Type:</strong> <%= @job.job_type.humanize %></p>
+        <p><strong>Experience Level:</strong> <%= @job.experience_level.humanize %></p>
+        <% if @job.salary_min || @job.salary_max %>
+          <p><strong>Salary:</strong> <%= @job.salary_range %></p>
+        <% end %>
+      </div>
+      
+      <p>Your application is now being reviewed by the hiring team. Here's what happens next:</p>
+      
+      <ol>
+        <li><strong>Review Phase:</strong> The employer will review your application and resume</li>
+        <li><strong>Shortlisting:</strong> If selected, you'll be added to the shortlist</li>
+        <li><strong>Interview:</strong> You may be invited for an interview</li>
+        <li><strong>Updates:</strong> We'll keep you informed of any status changes</li>
+      </ol>
+      
+      <p>You can track your application status by visiting your dashboard:</p>
+      
+      <div style="text-align: center;">
+        <a href="<%= dashboard_url %>" class="button">View My Applications</a>
+      </div>
+      
+      <p><strong>Application ID:</strong> #<%= @application.id %></p>
+      <p><strong>Applied on:</strong> <%= @application.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+      
+      <div style="background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <h4 style="margin: 0 0 10px 0; color: #1976d2;">💡 Pro Tip</h4>
+        <p style="margin: 0;">While waiting, consider updating your resume or applying to other relevant positions to increase your chances of landing your dream job!</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Best regards,<br>The Hatchwork Team</p>
+      <p>This is an automated message. Please do not reply to this email.</p>
+      <p>© <%= Date.current.year %> Hatchwork. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

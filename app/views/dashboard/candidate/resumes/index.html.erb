@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8 flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">My Resumes</h1>
+        <p class="text-gray-600">Manage your professional resumes and CVs</p>
+      </div>
+      <%= link_to new_dashboard_candidate_resume_path, class: "bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors flex items-center" do %>
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Upload New Resume
+      <% end %>
+    </div>
+
+    <!-- Resumes List -->
+    <div class="space-y-6">
+      <% if @resumes.any? %>
+        <% @resumes.each do |resume| %>
+          <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-start justify-between">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-3">
+                  <h2 class="text-xl font-semibold text-gray-900"><%= resume.title %></h2>
+                  <% if resume.primary? %>
+                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                      Primary
+                    </span>
+                  <% end %>
+                </div>
+                
+                <p class="text-gray-700 mb-4 line-clamp-2">
+                  <%= resume.summary %>
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-600 mb-4">
+                  <div>
+                    <span class="font-medium">Skills:</span>
+                    <p class="mt-1"><%= resume.formatted_skills %></p>
+                  </div>
+                  <div>
+                    <span class="font-medium">Experience:</span>
+                    <p class="mt-1"><%= truncate(resume.experience, length: 100) %></p>
+                  </div>
+                  <div>
+                    <span class="font-medium">Education:</span>
+                    <p class="mt-1"><%= truncate(resume.education, length: 100) %></p>
+                  </div>
+                </div>
+                
+                <div class="flex items-center text-sm text-gray-500">
+                  <span>Last updated <%= time_ago_in_words(resume.updated_at) %> ago</span>
+                  <% if resume.document.attached? %>
+                    <span class="mx-2">•</span>
+                    <span><%= resume.document_filename %></span>
+                    <span class="mx-2">•</span>
+                    <span><%= number_to_human_size(resume.document_size) %></span>
+                  <% end %>
+                </div>
+              </div>
+              
+              <div class="ml-6 flex flex-col space-y-2">
+                <%= link_to "View", dashboard_candidate_resume_path(resume), class: "text-indigo-600 hover:text-indigo-700 text-sm font-medium" %>
+                <%= link_to "Edit", edit_dashboard_candidate_resume_path(resume), class: "text-gray-600 hover:text-gray-700 text-sm font-medium" %>
+                <%= link_to "Delete", dashboard_candidate_resume_path(resume), method: :delete, data: { confirm: "Are you sure you want to delete this resume?" }, class: "text-red-600 hover:text-red-700 text-sm font-medium" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <!-- Empty State -->
+        <div class="bg-white rounded-lg shadow-sm border p-12 text-center">
+          <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2">No resumes yet</h3>
+          <p class="text-gray-600 mb-6">Create your first resume to start applying to jobs and showcasing your skills.</p>
+          <%= link_to new_dashboard_candidate_resume_path, class: "bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors" do %>
+            <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Create Your First Resume
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Resume Tips -->
+    <% if @resumes.any? %>
+      <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-blue-900 mb-3">💡 Resume Tips</h3>
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-blue-800">
+          <ul class="space-y-1">
+            <li>• Keep your primary resume up-to-date</li>
+            <li>• Tailor skills to match job requirements</li>
+            <li>• Use action verbs to describe achievements</li>
+          </ul>
+          <ul class="space-y-1">
+            <li>• Include quantifiable results when possible</li>
+            <li>• Keep descriptions concise and relevant</li>
+            <li>• Update regularly with new skills and experience</li>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,151 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Apply for <%= @job.title %></h1>
+      <p class="text-gray-600">Submit your application to <%= @job.company %> in <%= @job.location %></p>
+    </div>
+
+    <!-- Job Summary -->
+    <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+      <div class="flex items-start justify-between">
+        <div class="flex-1">
+          <h2 class="text-xl font-semibold text-gray-900 mb-2"><%= @job.title %></h2>
+          <div class="text-gray-600 mb-3">
+            <span class="font-medium"><%= @job.company %></span>
+            <span class="mx-2">•</span>
+            <span><%= @job.location %></span>
+            <span class="mx-2">•</span>
+            <span class="capitalize"><%= @job.job_type.humanize %></span>
+            <span class="mx-2">•</span>
+            <span class="capitalize"><%= @job.experience_level.humanize %></span>
+          </div>
+          <% if @job.salary_min || @job.salary_max %>
+            <p class="text-sm text-gray-600">
+              <span class="font-medium">Salary:</span> <%= @job.salary_range %>
+            </p>
+          <% end %>
+        </div>
+        <div class="ml-6">
+          <%= link_to "View Full Job", job_path(@job), class: "text-indigo-600 hover:text-indigo-700 text-sm font-medium" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <div class="bg-white rounded-lg shadow-sm border p-8">
+      <%= form_with model: @application, url: job_applications_path(@job), local: true, class: "space-y-6" do |f| %>
+        <% if @application.errors.any? %>
+          <div class="bg-red-50 border border-red-200 rounded-md p-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">
+                  <%= pluralize(@application.errors.count, "error") %> prohibited this application from being saved:
+                </h3>
+                <div class="mt-2 text-sm text-red-700">
+                  <ul class="list-disc pl-5 space-y-1">
+                    <% @application.errors.full_messages.each do |message| %>
+                      <li><%= message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Resume Selection -->
+        <div>
+          <%= f.label :resume_id, "Select Resume", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <% if @resumes.any? %>
+            <div class="space-y-3">
+              <% @resumes.each do |resume| %>
+                <div class="flex items-center">
+                  <div class="flex items-center h-4">
+                    <%= f.radio_button :resume_id, resume.id, class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300" %>
+                  </div>
+                  <div class="ml-3">
+                    <label for="application_resume_id_<%= resume.id %>" class="text-sm font-medium text-gray-900 cursor-pointer">
+                      <%= resume.title %>
+                    </label>
+                    <div class="text-sm text-gray-500">
+                      <%= truncate(resume.summary, length: 100) %>
+                      <% if resume.primary? %>
+                        <span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                          Primary
+                        </span>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="bg-yellow-50 border border-yellow-200 rounded-md p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-yellow-800">
+                    You don't have any resumes yet. 
+                    <%= link_to "Create your first resume", new_dashboard_candidate_resume_path, class: "font-medium underline hover:text-yellow-700" %>
+                    before applying to jobs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Cover Letter -->
+        <div>
+          <%= f.label :cover_letter, "Cover Letter", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.text_area :cover_letter, rows: 6, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500", placeholder: "Write a compelling cover letter explaining why you're the perfect fit for this position. Highlight your relevant experience, skills, and what excites you about this opportunity..." %>
+          <p class="mt-1 text-sm text-gray-500">Keep it professional and specific to this job. Explain why you're interested and how your background aligns with the requirements.</p>
+        </div>
+
+        <!-- Application Tips -->
+        <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-blue-800">Application Tips</h3>
+              <div class="mt-2 text-sm text-blue-700">
+                <ul class="list-disc pl-5 space-y-1">
+                  <li>Customize your cover letter for this specific position</li>
+                  <li>Highlight relevant skills and experience from the job requirements</li>
+                  <li>Show enthusiasm for the company and role</li>
+                  <li>Keep your cover letter concise (200-400 words)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+          <%= link_to "Cancel", job_path(@job), class: "px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+          <% if @resumes.any? %>
+            <%= f.submit "Submit Application", class: "px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+          <% else %>
+            <button type="button" disabled class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-400 cursor-not-allowed">
+              Submit Application
+            </button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

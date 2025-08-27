@@ -1,0 +1,115 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Find Your Dream Job</h1>
+      <p class="text-gray-600">Discover opportunities across Egypt and the MENA region</p>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+      <%= form_with url: jobs_path, method: :get, local: true, class: "space-y-4" do |f| %>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <%= f.label :search, "Search Jobs", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.text_field :search, value: params[:search], placeholder: "Job title, company, or keywords", class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+          </div>
+          
+          <div>
+            <%= f.label :location, "Location", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.text_field :location, value: params[:location], placeholder: "City or country", class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+          </div>
+          
+          <div>
+            <%= f.label :job_type, "Job Type", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.select :job_type, options_for_select([['All Types', '']] + @job_types.map { |type| [type.humanize, type] }, params[:job_type]), {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+          </div>
+          
+          <div>
+            <%= f.label :experience_level, "Experience", class: "block text-sm font-medium text-gray-700 mb-1" %>
+            <%= f.select :experience_level, options_for_select([['All Levels', '']] + @experience_levels.map { |level| [level.humanize, level] }, params[:experience_level]), {}, class: "w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" %>
+          </div>
+        </div>
+        
+        <div class="flex justify-between items-center">
+          <div class="text-sm text-gray-600">
+            <%= pluralize(@jobs.total_count, 'job') %> found
+          </div>
+          <div class="flex gap-2">
+            <%= f.submit "Search", class: "bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition-colors" %>
+            <%= link_to "Clear", jobs_path, class: "bg-gray-200 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-300 transition-colors" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Jobs List -->
+    <div class="space-y-4">
+      <% if @jobs.any? %>
+        <% @jobs.each do |job| %>
+          <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <h2 class="text-xl font-semibold text-gray-900">
+                    <%= link_to job.title, job_path(job), class: "hover:text-indigo-600" %>
+                  </h2>
+                  <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                    <%= job.status.humanize %>
+                  </span>
+                </div>
+                
+                <div class="text-gray-600 mb-3">
+                  <span class="font-medium"><%= job.company %></span>
+                  <span class="mx-2">•</span>
+                  <span><%= job.location %></span>
+                  <span class="mx-2">•</span>
+                  <span class="capitalize"><%= job.job_type.humanize %></span>
+                  <span class="mx-2">•</span>
+                  <span class="capitalize"><%= job.experience_level.humanize %></span>
+                </div>
+                
+                <p class="text-gray-700 mb-4 line-clamp-2">
+                  <%= truncate(job.description, length: 200) %>
+                </p>
+                
+                <div class="flex items-center justify-between">
+                  <div class="text-sm text-gray-600">
+                    <% if job.salary_min || job.salary_max %>
+                      <span class="font-medium">Salary:</span> <%= job.salary_range %>
+                    <% else %>
+                      <span class="text-gray-500">Salary not specified</span>
+                    <% end %>
+                  </div>
+                  
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm text-gray-500">
+                      Posted <%= time_ago_in_words(job.created_at) %> ago
+                    </span>
+                    <%= link_to "View Job", job_path(job), class: "bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        
+        <!-- Pagination -->
+        <div class="mt-8">
+          <%= paginate @jobs %>
+        </div>
+      <% else %>
+        <div class="bg-white rounded-lg shadow-sm border p-12 text-center">
+          <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-gray-900 mb-2">No jobs found</h3>
+          <p class="text-gray-600 mb-4">Try adjusting your search criteria or check back later for new opportunities.</p>
+          <%= link_to "Browse All Jobs", jobs_path, class: "text-indigo-600 hover:text-indigo-700 font-medium" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

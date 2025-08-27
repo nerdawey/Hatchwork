@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+    .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }
+    .candidate-card { background: white; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .job-card { background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .button { display: inline-block; padding: 12px 24px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; margin: 20px 0; }
+    .footer { text-align: center; margin-top: 30px; color: #6c757d; font-size: 14px; }
+    .urgent { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 15px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>New Application Received! 🎯</h1>
+      <p>A candidate has applied to your job posting</p>
+    </div>
+    
+    <div class="content">
+      <h2>Hello <%= @employer.full_name %>,</h2>
+      
+      <p>Great news! You've received a new application for the <strong><%= @job.title %></strong> position at <strong><%= @job.company %></strong>.</p>
+      
+      <div class="job-card">
+        <h3>Job Details</h3>
+        <p><strong>Position:</strong> <%= @job.title %></p>
+        <p><strong>Company:</strong> <%= @job.company %></p>
+        <p><strong>Location:</strong> <%= @job.location %></p>
+        <p><strong>Job Type:</strong> <%= @job.job_type.humanize %></p>
+        <p><strong>Experience Level:</strong> <%= @job.experience_level.humanize %></p>
+        <% if @job.salary_min || @job.salary_max %>
+          <p><strong>Salary Range:</strong> <%= @job.salary_range %></p>
+        <% end %>
+      </div>
+      
+      <div class="candidate-card">
+        <h3>Candidate Information</h3>
+        <p><strong>Name:</strong> <%= @candidate.full_name %></p>
+        <p><strong>Email:</strong> <%= @candidate.email %></p>
+        <p><strong>Applied:</strong> <%= @application.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+        <p><strong>Application ID:</strong> #<%= @application.id %></p>
+      </div>
+      
+      <% if @application.cover_letter.present? %>
+        <div class="candidate-card">
+          <h3>Cover Letter Preview</h3>
+          <p><%= truncate(@application.cover_letter, length: 200) %></p>
+          <% if @application.cover_letter.length > 200 %>
+            <p><em>... (truncated)</em></p>
+          <% end %>
+        </div>
+      <% end %>
+      
+      <div class="urgent">
+        <h4 style="margin: 0 0 10px 0; color: #d97706;">⚡ Quick Action Required</h4>
+        <p style="margin: 0;">Review this application within 48 hours to maintain a positive candidate experience and increase your chances of hiring the best talent!</p>
+      </div>
+      
+      <p>Here's what you can do next:</p>
+      
+      <ol>
+        <li><strong>Review Application:</strong> Examine the candidate's resume and cover letter</li>
+        <li><strong>Check ATS Score:</strong> See how well the candidate matches your requirements</li>
+        <li><strong>Update Status:</strong> Move the application through your hiring pipeline</li>
+        <li><strong>Schedule Interview:</strong> If interested, book an interview through our platform</li>
+      </ol>
+      
+      <div style="text-align: center;">
+        <a href="<%= dashboard_employer_application_url(@application) %>" class="button">Review Application</a>
+      </div>
+      
+      <p>You can also view all applications for this position from your dashboard:</p>
+      
+      <div style="text-align: center;">
+        <a href="<%= dashboard_employer_job_url(@job) %>" class="button">View All Applications</a>
+      </div>
+      
+      <div style="background: #e0f2fe; border-left: 4px solid #0288d1; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <h4 style="margin: 0 0 10px 0; color: #0277bd;">💡 Hiring Tip</h4>
+        <p style="margin: 0;">Responding quickly to applications shows professionalism and helps you secure top talent before they accept other offers. Consider setting up automated status updates to keep candidates informed.</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Best regards,<br>The Hatchwork Team</p>
+      <p>This is an automated message. Please do not reply to this email.</p>
+      <p>© <%= Date.current.year %> Hatchwork. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>
