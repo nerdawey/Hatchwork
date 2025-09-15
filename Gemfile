@@ -31,7 +31,7 @@ gem "sidekiq", "~> 7.0"
 # File processing for resumes
 gem "image_processing", "~> 1.2"
 gem "pdf-reader", "~> 2.11"
-gem "docx", "~> 0.7"
+gem "docx", "~> 0.10"
 
 # Internationalization
 gem "rails-i18n", "~> 8.0"
