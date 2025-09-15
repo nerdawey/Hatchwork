@@ -101,9 +101,9 @@ GEM
       railties (>= 4.1.0)
       responders
       warden (~> 1.2.3)
-    docx (0.9.1)
+    docx (0.10.0)
       nokogiri (~> 1.13, >= 1.13.0)
-      rubyzip (~> 2.0)
+      rubyzip (>= 2.0, < 4)
     dotenv (3.1.8)
     drb (2.2.3)
     ed25519 (1.4.0)
@@ -310,7 +310,7 @@ GEM
     ruby-vips (2.2.5)
       ffi (~> 1.12)
       logger
-    rubyzip (2.4.1)
+    rubyzip (3.1.0)
     securerandom (0.4.1)
     sidekiq (7.3.9)
       base64
@@ -385,7 +385,7 @@ DEPENDENCIES
   cssbundling-rails
   debug
   devise (~> 4.9)
-  docx (~> 0.7)
+  docx (~> 0.10)
   image_processing (~> 1.2)
   jbuilder
   jsbundling-rails
