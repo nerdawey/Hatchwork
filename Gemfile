@@ -49,7 +49,7 @@ gem "kaminari", "~> 1.2"
 gem "simple_form", "~> 5.2"
 
 # Authorization
-gem "pundit", "~> 2.3"
+gem "pundit", "~> 2.5"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
