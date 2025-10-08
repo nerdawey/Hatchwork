@@ -26,7 +26,7 @@ gem "bcrypt", "~> 3.1.7"
 gem "devise", "~> 4.9"
 
 # Background job processing
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.0"
 
 # File processing for resumes
 gem "image_processing", "~> 1.2"
